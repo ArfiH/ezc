@@ -1,0 +1,15 @@
+
+# Build directories
+build/
+cmake-build-*/
+
+# Compiled binaries and object files
+*.o
+*.a
+*.so
+*.out
+ezc
+
+# Temporary files
+*.tmp
+*.log
