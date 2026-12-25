@@ -29,5 +29,5 @@ cmake --build build
 ## Run
 
 ```bash
-./build/hydrogen
+./build/ezc
 ```
