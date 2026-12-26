@@ -2,6 +2,7 @@
 #include <fstream>
 #include <sstream>
 #include "../include/tokenizer.hpp"
+#include "../include/code_generator.hpp"
 
 std::string tokenTypeToString(TokenType type) {
     switch (type) {
@@ -37,11 +38,29 @@ int main(int argc, char* argv[]) {
 
     in.close();
 
+    // Converting source code to vector of tokens
     Tokenizer tokenizer(content);
     std::vector<Token> vec = tokenizer.tokenize(); 
     std::cout << '\n';
     for (const Token& token : vec) {
         std::cout << tokenTypeToString(token.tokenType) << '\t' << token.tokenValue << '\n';     
     }
+
+    // Generating assembly
+    CodeGen codeGen(vec);
+    std::string assembly = codeGen.generateAsm();
+    // std::cout << "Generated assembly:\n" << assembly << '\n';
+
+    // Writing generated assembly to out.asm
+    std::ofstream outFile("out.asm");
+
+    // 2. Always check if the file opened successfully
+    if (!outFile.is_open()) {
+        std::cerr << "Error: Could not open output file.\n";
+        return 1;
+    }
+    outFile << assembly;
+    outFile.close();
+
     return 0;
 }
