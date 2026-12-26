@@ -15,6 +15,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Compiler executable
 add_executable(ezc
     src/main.cpp
+    src/tokenizer.cpp
 )
 
 # Include directories

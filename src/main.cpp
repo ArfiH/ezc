@@ -1,6 +1,19 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include "../include/tokenizer.hpp"
+
+std::string tokenTypeToString(TokenType type) {
+    switch (type) {
+        case TokenType::RETURN:
+            return "RETURN";
+        case TokenType::INT_LITERAL:
+            return "INT_LITERAL";
+        case TokenType::SEMI:
+            return "SEMI";
+    }
+    return "UNKNOWN";
+}
 
 int main(int argc, char* argv[]) {
     std::cout << "EZC Compiler v0.1.0\n";
@@ -23,5 +36,12 @@ int main(int argc, char* argv[]) {
     std::cout << content;
 
     in.close();
+
+    Tokenizer tokenizer(content);
+    std::vector<Token> vec = tokenizer.tokenize(); 
+    std::cout << '\n';
+    for (const Token& token : vec) {
+        std::cout << tokenTypeToString(token.tokenType) << '\t' << token.tokenValue << '\n';     
+    }
     return 0;
 }
