@@ -2,9 +2,11 @@
 
 #include <string>
 #include <vector>
+#include <optional>
+#include <cstddef>
 
 enum class TokenType {
-	RETURN,			// 0 
+	EXIT,			// 0 
 	INT_LITERAL,	// 1
 	SEMI			// 2
 };
@@ -16,8 +18,13 @@ struct Token {
 
 class Tokenizer {
 public:
-	explicit Tokenizer(const std::string& src);
+	explicit Tokenizer(std::string src);
 	std::vector<Token> tokenize(); 
+
 private:
-	std::string m_src;
+	const std::string m_src;
+	std::size_t m_index = 0;
+
+	std::optional<char> peek(std::size_t ahead = 1) const;	
+	char consume();
 };

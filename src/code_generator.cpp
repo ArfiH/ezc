@@ -10,10 +10,7 @@ _start:
     mov rax, 60
     mov rdi, )";
 
-    // Assuming the vector of tokens has atleast 2 elements and second token in always INT_LITERAL
-    if (m_tokens[1].tokenType == TokenType::INT_LITERAL) {
-    	asmStr.append(m_tokens[1].tokenValue);
-    }
+    asmStr.append(m_node.expression.intLiteral.tokenValue);
 
     asmStr.append("\n    syscall");
     return asmStr;

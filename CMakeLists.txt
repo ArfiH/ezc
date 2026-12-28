@@ -17,6 +17,7 @@ add_executable(ezc
     src/main.cpp
     src/tokenizer.cpp
     src/code_generator.cpp
+    src/parser.cpp
 )
 
 # Include directories

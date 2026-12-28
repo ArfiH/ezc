@@ -1,0 +1,2 @@
+- [] change peak() return type to unsigned char
+- [] 
