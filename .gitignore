@@ -13,6 +13,7 @@ ezc
 # Temporary files
 *.tmp
 *.log
-out.asm
-out.o
 out
+out.o
+out.asm
+TODO.md

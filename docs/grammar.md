@@ -4,22 +4,12 @@
 ## Production Rules
 
 ```text
-Exit        → EXIT Expression SEMI
-Expression  → INT_LITERAL
-```
+Program -> Statement*
 
-## Valid Programs
+Statement -> Exit | Let
 
-```text
-exit 69;
-exit 100;
-```
+Exit -> EXIT OPEN_PAREN EXPRESSION CLOSE_PAREN SEMI
+Let -> LET IDENTIFIER EQ EXPRESSION SEMI
 
-## Invalid Programs
-
-```text
-exit;
-exit 69
-69;
-exit 1 + 2;
+EXPRESSION -> INT_LITERAL | IDENTIFIER
 ```

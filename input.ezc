@@ -1,1 +1,5 @@
-exit 40;
+let x = 7;
+let y = x;
+let z = y;
+let a = z;
+exit(a);

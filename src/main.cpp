@@ -8,17 +8,6 @@
 #include "../include/parser.hpp"
 #include "../include/code_generator.hpp"
 
-std::string tokenTypeToString(TokenType type) {
-    switch (type) {
-        case TokenType::EXIT:
-            return "EXIT";
-        case TokenType::INT_LITERAL:
-            return "INT_LITERAL";
-        case TokenType::SEMI:
-            return "SEMI";
-    }
-    return "UNKNOWN";
-}
 
 int main(int argc, char* argv[]) {
     std::cout << "EZC Compiler v0.1.0\n";
@@ -47,17 +36,17 @@ int main(int argc, char* argv[]) {
     std::vector<Token> vec = tokenizer.tokenize(); 
     std::cout << '\n';
     for (const Token& token : vec) {
-        std::cout << tokenTypeToString(token.tokenType) << '\t' << token.tokenValue << '\n';     
+        std::cout << tokenizer.tokenTypeToString(token.tokenType) << '\t' << token.tokenValue << '\n';     
     }
 
     // Parse tokens
     Parser parser(vec);
-    auto node = parser.parse();
+    auto node = parser.parseProgram();
     if (!node.has_value()) {
         std::cerr << "Error: Could not generate AST.\n";
         return EXIT_FAILURE;
     }
-    const Node::Exit &parsedNode = node.value();
+    const Node::Program &parsedNode = node.value();
 
     // Generating assembly
     CodeGen codeGen(parsedNode);
